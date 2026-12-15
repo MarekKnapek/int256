@@ -21,12 +21,12 @@ BOOST_INT256_EXPORT struct u256div_t
 // Quotient and remainder of a single division, in the style of std::div
 BOOST_INT256_EXPORT BOOST_INT256_HOST_DEVICE constexpr u256div_t div(const uint256& x, const uint256& y) noexcept
 {
-    BOOST_INT256_SIZE_RETURN(x, detail::size_div_result<u256div_t, false>(x, y))
-
     if (y == 0U)
     {
         BOOST_INT256_UNREACHABLE;
     }
+
+    BOOST_INT256_SIZE_RETURN(x, detail::size_div_result<u256div_t, false>(x, y))
 
     u256div_t res {};
     detail::divide<true>(x, y, res.quot, res.rem);
@@ -42,12 +42,12 @@ BOOST_INT256_EXPORT struct i256div_t
 // Quotient and remainder of a single division, in the style of std::div
 BOOST_INT256_EXPORT BOOST_INT256_HOST_DEVICE constexpr i256div_t div(const int256& x, const int256& y) noexcept
 {
-    BOOST_INT256_SIZE_RETURN(x, detail::size_div_result<i256div_t, true>(x, y))
-
     if (y == 0)
     {
         BOOST_INT256_UNREACHABLE;
     }
+
+    BOOST_INT256_SIZE_RETURN(x, detail::size_div_result<i256div_t, true>(x, y))
 
     const auto abs_x {detail::to_unsigned_bits(abs(x))};
     const auto abs_y {detail::to_unsigned_bits(abs(y))};

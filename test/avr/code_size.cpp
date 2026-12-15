@@ -3,7 +3,7 @@
 // https://www.boost.org/LICENSE_1_0.txt
 
 // Uses the common uint256 and int256 operations together so the avr workflow can link them for
-// an ATmega88PA (8 KB of flash). If a change makes the library no longer fit, the link fails.
+// an ATmega168 (16 KB of flash). If a change makes the library no longer fit, the link fails.
 // Each family of operations gets its own function, as a real program spreads its uses.
 // See https://github.com/boostorg/int128/issues/554
 

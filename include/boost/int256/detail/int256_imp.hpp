@@ -1940,12 +1940,12 @@ BOOST_INT256_HOST_DEVICE inline int256& int256::operator*=(const Integer rhs) no
 
 BOOST_INT256_EXPORT BOOST_INT256_HOST_DEVICE constexpr int256 operator/(const int256& lhs, const int256& rhs) noexcept
 {
-    BOOST_INT256_SIZE_RETURN(lhs, detail::size_div<true>(lhs, rhs))
-
     if (BOOST_INT256_UNLIKELY(rhs == 0))
     {
         BOOST_INT256_UNREACHABLE;
     }
+
+    BOOST_INT256_SIZE_RETURN(lhs, detail::size_div<true>(lhs, rhs))
 
     const auto abs_lhs {detail::to_unsigned_bits(abs(lhs))};
     const auto abs_rhs {detail::to_unsigned_bits(abs(rhs))};
@@ -2104,12 +2104,12 @@ BOOST_INT256_HOST_DEVICE inline int256& int256::operator/=(const Integer rhs) no
 
 BOOST_INT256_EXPORT BOOST_INT256_HOST_DEVICE constexpr int256 operator%(const int256& lhs, const int256& rhs) noexcept
 {
-    BOOST_INT256_SIZE_RETURN(lhs, detail::size_mod<true>(lhs, rhs))
-
     if (BOOST_INT256_UNLIKELY(rhs == 0))
     {
         BOOST_INT256_UNREACHABLE;
     }
+
+    BOOST_INT256_SIZE_RETURN(lhs, detail::size_mod<true>(lhs, rhs))
 
     const auto abs_lhs {detail::to_unsigned_bits(abs(lhs))};
     const auto abs_rhs {detail::to_unsigned_bits(abs(rhs))};

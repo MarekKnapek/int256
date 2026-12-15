@@ -1847,14 +1847,14 @@ BOOST_INT256_EXPORT BOOST_INT256_HOST_DEVICE constexpr uint256 operator/(const u
 
 BOOST_INT256_HOST_DEVICE constexpr uint256 operator/(const uint256& lhs, const uint256& rhs) noexcept
 {
-    BOOST_INT256_SIZE_RETURN(lhs, detail::size_div<false>(lhs, rhs))
-
     if (BOOST_INT256_UNLIKELY(rhs == UINT64_C(0)))
     {
         // Division by zero is undefined behavior for the builtin integer types (a hardware
         // trap). We match that: marking it unreachable keeps codegen branch free
         BOOST_INT256_UNREACHABLE;
     }
+
+    BOOST_INT256_SIZE_RETURN(lhs, detail::size_div<false>(lhs, rhs))
 
     uint256 quotient {};
     uint256 remainder {};
@@ -1963,12 +1963,12 @@ BOOST_INT256_EXPORT BOOST_INT256_HOST_DEVICE constexpr uint256 operator%(const u
 
 BOOST_INT256_HOST_DEVICE constexpr uint256 operator%(const uint256& lhs, const uint256& rhs) noexcept
 {
-    BOOST_INT256_SIZE_RETURN(lhs, detail::size_mod<false>(lhs, rhs))
-
     if (BOOST_INT256_UNLIKELY(rhs == UINT64_C(0)))
     {
         BOOST_INT256_UNREACHABLE;
     }
+
+    BOOST_INT256_SIZE_RETURN(lhs, detail::size_mod<false>(lhs, rhs))
 
     uint256 quotient {};
     uint256 remainder {};
