@@ -260,6 +260,8 @@ void test_width_fill_and_align_i()
     BOOST_TEST_EQ(std::format("{:>8}", int256{-42}), std::string{"     -42"});
     BOOST_TEST_EQ(std::format("{:<8}", int256{-42}), std::string{"-42     "});
     BOOST_TEST_EQ(std::format("{:*^8}", int256{-42}), std::string{"**-42***"});
+
+    BOOST_TEST_EQ(std::format("{:01}", int256{-1}), std::string{"-1"});
 }
 
 void test_sign_options_i()

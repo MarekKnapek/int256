@@ -103,6 +103,8 @@ void test_known_answers()
     BOOST_TEST_EQ(powm(uint256{12345U}, uint256{6789U}, uint256{1U}), uint256{});
     BOOST_TEST_EQ(powm(uint256{}, uint256{}, uint256{1U}), uint256{});
 
+    // A modulus of zero reduces everything to zero.
+    BOOST_TEST_EQ(powm(uint256{12345U}, uint256{6789U}, uint256{}), uint256{});
     // Fermat: a^(p-1) is 1 modulo a prime p that does not divide a.
     const std::uint64_t primes[] {UINT64_C(7), UINT64_C(101), UINT64_C(65537),
                                   UINT64_C(2147483647), UINT64_C(1000000007)};
@@ -293,6 +295,9 @@ void test_known_answers_i()
 
     // A modulus of one reduces everything to zero.
     BOOST_TEST(powm(int256{-12345}, int256{6789}, int256{1}) == int256{});
+
+    // A modulus of zero reduces everything to zero.
+    BOOST_TEST(powm(int256{-12345}, int256{6789}, int256{}) == int256{});
 
     // base == MIN (-2^255): -2^255 mod 1000 is 1000 - (2^255 mod 1000), i.e.
     // 1000 - 968 = 32, not 968 itself (2^255 mod 1000 is the magnitude's
