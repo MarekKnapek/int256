@@ -83,6 +83,7 @@ Copy `int256.natvis` to your per-user Visualizers directory:
 [source]
 ----
 %USERPROFILE%\Documents\Visual Studio 2022\Visualizers\
+%USERPROFILE%\Documents\Visual Studio 18\Visualizers\
 ----
 
 Replace `2022` with your Visual Studio version.
@@ -101,6 +102,7 @@ target_sources(my_target PRIVATE /path/to/int256/extra/int256.natvis)
 
 Values that fit in 64 bits are displayed in decimal.
 Larger values are displayed as a synthesized hexadecimal value, most significant word first, with every nibble present.
+The `'` digit separator is inserted between each 64bit word.
 
 [cols="1,2", options="header"]
 |===
@@ -110,10 +112,10 @@ Larger values are displayed as a synthesized hexadecimal value, most significant
 | `42`
 
 | `2^64 + 1`
-| `0x0000000000000000000000000000000000000000000000010000000000000001`
+| `0x0000000000000000'0000000000000000'0000000000000001'0000000000000001`
 
 | `uint256_max`
-| `0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF`
+| `0xffffffffffffffff'ffffffffffffffff'ffffffffffffffff'ffffffffffffffff`
 |===
 
 The four words are also expandable, most significant first.

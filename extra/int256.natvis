@@ -18,7 +18,7 @@
   <!-- uint256: unsigned 256-bit integer, words[0] least significant -->
   <Type Name="boost::int256::uint256">
     <DisplayString Condition="words[3] == 0 &amp;&amp; words[2] == 0 &amp;&amp; words[1] == 0">{words[0],d}</DisplayString>
-    <DisplayString>0x{words[3],nvohb}{words[2],nvohb}{words[1],nvohb}{words[0],nvohb}</DisplayString>
+    <DisplayString>0x{words[3],nvohb}'{words[2],nvohb}'{words[1],nvohb}'{words[0],nvohb}</DisplayString>
     <Expand>
       <Item Name="words[3]">words[3]</Item>
       <Item Name="words[2]">words[2]</Item>
@@ -33,7 +33,7 @@
   <Type Name="boost::int256::int256">
     <DisplayString Condition="words[3] == 0 &amp;&amp; words[2] == 0 &amp;&amp; words[1] == 0">{words[0],d}</DisplayString>
     <DisplayString Condition="words[3] == 0xFFFFFFFFFFFFFFFFull &amp;&amp; words[2] == 0xFFFFFFFFFFFFFFFFull &amp;&amp; words[1] == 0xFFFFFFFFFFFFFFFFull &amp;&amp; words[0] != 0">-{~words[0] + 1,u}</DisplayString>
-    <DisplayString>0x{words[3],nvohb}{words[2],nvohb}{words[1],nvohb}{words[0],nvohb}</DisplayString>
+    <DisplayString>0x{words[3],nvohb}'{words[2],nvohb}'{words[1],nvohb}'{words[0],nvohb}</DisplayString>
     <Expand>
       <Item Name="words[3]">words[3]</Item>
       <Item Name="words[2]">words[2]</Item>
