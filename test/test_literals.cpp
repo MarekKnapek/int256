@@ -183,6 +183,16 @@ void test_noexcept_contract()
     #endif
 }
 
+void test_runtime_out_of_range()
+{
+    boost::int256::int256 x = "115792089237316195423570985008687907853269984665640564039457584007913129639936"_u256;
+}
+
+void test_runtime_invalid_argument()
+{
+    boost::int256::int256 x = "123zzz"_u256;
+}
+
 void test_runtime()
 {
     // The same literals used as ordinary values.
@@ -227,6 +237,8 @@ void test_runtime()
     BOOST_TEST("000000000000000000000000000000000000000000000000000000000000000000000000000000'001"_i256 == int256{1});
     BOOST_TEST("0b1"_i256 == int256{1});
     BOOST_TEST("01"_i256 == int256{1});
+    BOOST_CHECK_THROW(test_runtime_out_of_range(), std::out_of_range);
+    BOOST_CHECK_THROW(test_runtime_invalid_argument(), std::invalid_argument);
 }
 
 // The literal is a constant expression, so it can size an array.
