@@ -223,6 +223,10 @@ void test_runtime()
     // has to be built from a value that IS in range before shifting.
     BOOST_TEST((one_i << 255U) == min_i);
     BOOST_TEST(((one_i << 255U) >> 255) == int256{-1});
+
+    BOOST_TEST("000000000000000000000000000000000000000000000000000000000000000000000000000000'001"_i256 == int256{1});
+    BOOST_TEST("0b1"_i256 == int256{1});
+    BOOST_TEST("01"_i256 == int256{1});
 }
 
 // The literal is a constant expression, so it can size an array.
