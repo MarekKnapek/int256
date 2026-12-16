@@ -8,6 +8,13 @@ https://www.boost.org/LICENSE_1_0.txt
 = Release Notes
 :idprefix: release_notes_
 
+== Unreleased
+
+=== Fixed
+
+* `operator>>` on a wide stream (`std::wistream`) cast each `wchar_t` to `char`, so a letter whose low byte is an ASCII digit, sign or hex digit (for example the Cyrillic letters U+0431 to U+0433) was read as that character and parsed as a number with the stream good.
+A character that does not narrow to `char` unchanged is now never part of the number: the number ends there and the character stays in the stream.
+
 == v1.0.0
 
 Initial release.

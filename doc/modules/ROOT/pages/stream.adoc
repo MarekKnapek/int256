@@ -65,5 +65,6 @@ The width and fill manipulators (`std::setw`, `std::setfill`) work with `std::le
 
 On extraction (`operator>>`) a leading `0x` or `0` base prefix is accepted and consumed for the active base regardless of `showbase`, and hexadecimal input is parsed case-insensitively.
 A value that does not fit in a `uint256` sets `failbit`.
+On a wide stream a character that does not narrow to `char` unchanged is not a digit, whatever its low byte is, so it ends the number.
 
 See the xref:examples.adoc#examples_io[IO streaming example] for usage demonstrations, including the sign, prefix, and `showpos` rules above.
