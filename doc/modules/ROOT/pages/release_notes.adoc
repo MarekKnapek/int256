@@ -14,6 +14,10 @@ https://www.boost.org/LICENSE_1_0.txt
 
 * `operator>>` on a wide stream (`std::wistream`) cast each `wchar_t` to `char`, so a letter whose low byte is an ASCII digit, sign or hex digit (for example the Cyrillic letters U+0431 to U+0433) was read as that character and parsed as a number with the stream good.
 A character that does not narrow to `char` unchanged is now never part of the number: the number ends there and the character stays in the stream.
+* `operator>>` read a whole whitespace delimited token and put back the characters it did not use, so a stream buffer that cannot back up (a pipe, or a regular file with libc++) set `badbit` in the middle of valid input such as `1,2,3`, and a run of more than 257 digits, leading zeros included, was cut short.
+It now reads one character at a time from the stream buffer, the way `std::num_get` reads, and never puts a character back.
+Behavior changes: a leading `-` and a `0x` prefix that were read before a failure stay consumed (`-x` leaves `x`, `0xz` leaves `z`), a value that does not fit consumes all of its digits before `failbit` is set, leading whitespace is skipped only if `std::skipws` is set, `eofbit` is set when the number ends at the end of the input, and `std::setw` no longer limits the number of characters read.
+An exception from the stream buffer sets `badbit` and is rethrown only if `badbit` is in the exception mask, as for the builtin types.
 
 == v1.0.0
 

@@ -424,12 +424,12 @@ void test_input_overflow()
         BOOST_TEST_EQ(r.value, uint256_max());
     }
 
-    // One past the maximum does not. The digits are all left unread.
+    // One past the maximum does not. The digits are consumed and the read fails, as std::num_get does.
     {
         const auto text {std::string{"115792089237316195423570985008687907853269984665640564039457584007913129639936"}};
         const auto r {extract(text, std::ios_base::dec)};
         BOOST_TEST(r.failed);
-        BOOST_TEST_EQ(r.remaining, text);
+        BOOST_TEST_EQ(r.remaining, std::string{});
     }
 
     // And the same in hex.
@@ -443,7 +443,7 @@ void test_input_overflow()
         const auto text {std::string{"10000000000000000000000000000000000000000000000000000000000000000"}};
         const auto r {extract(text, std::ios_base::hex)};
         BOOST_TEST(r.failed);
-        BOOST_TEST_EQ(r.remaining, text);
+        BOOST_TEST_EQ(r.remaining, std::string{});
     }
 }
 
