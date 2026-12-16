@@ -901,6 +901,8 @@ int256 max: 57896044618658097711785492504343953926634992332820282019728792003956
 [#examples_fmt_format]
 == pass:[{fmt}] Integration
 
+The formatter also takes the `L` locale form, a width taken from an argument and the `c` character type, which the example does not need; see xref:format.adoc[Formatting Support].
+
 .This https://github.com/cppalliance/int256/blob/develop/example/fmt_format.cpp[example] demonstrates the pass:[{fmt}] formatter: presentation types, the alternate form, sign options, and the fill, align and width specifiers, ending with `int256`'s sign-magnitude formatting.
 ====
 [source, c++]

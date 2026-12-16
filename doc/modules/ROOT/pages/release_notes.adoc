@@ -52,6 +52,7 @@ See xref:uint256.adoc[uint256], xref:int256.adoc[int256], xref:mixed_type_ops.ad
 
 Three defects found while implementing `int256` against Boost.Int128 as a reference were avoided rather than reproduced: `unsigned_value % INT128_MIN` dividing by zero (int256's `abs` of the minimum value is exact, so no such case arises), `int128 /= uint128` resolving to signed division instead of the mixed-type unsigned one (`int256`'s ten `operator@=(int256&, const uint256&)` overloads compute in the `uint256` domain explicitly), and a negative hex value printing its base prefix before the sign (`int256` always writes the sign first). The same three defects were also fixed in Boost.Int128 itself.
 
+=== Format specifiers
 === Code size on AVR
 
 On 8-bit AVR, where 64-bit arithmetic is emulated in software, inlining the word-based operators cost kilobytes of flash per use with avr-gcc 14 and `-Os`: a single signed division took about 80 KB, and a program using every common operation on both types about 150 KB.
@@ -62,9 +63,15 @@ This follows https://github.com/boostorg/int128/issues/554[Boost.Int128 issue 55
 
 === Format width bound
 
-The width in a `std::format` or `fmt::format` replacement field must fit in an `int`.
-A width of 2147483648 or more is rejected with `std::format_error` (`fmt::format_error` for pass:[{fmt}]) when the format string is parsed.
-See xref:format.adoc#format_padding[Padding].
+The formatters of `int256` and `uint256` accept the width bound, the `L` locale form, a width taken from an argument and the `c` presentation type:
+
+* A width that does not fit in an `int` is rejected with `std::format_error` (`fmt::format_error` for pass:[{fmt}]) when the format string is parsed.
+* The locale specific form `L` groups the digits with the thousands separator and the grouping of the locale in use.
+* A width taken from an argument, `{:{}}` and `{:{n}}`. The argument must be a non-negative standard integer no larger than `INT_MAX`.
+* The `c` presentation type, which writes the character for the value and throws `std::format_error` (`fmt::format_error` for pass:[{fmt}]) for a value outside the range of `char`. The sign, `#` and `0` options are accepted and ignored with `c`.
+
+The known differences from the built-in integer formatters are listed in xref:format.adoc#format_differences[Known differences].
+See xref:format.adoc[Formatting Support].
 
 === Platforms
 
