@@ -60,6 +60,12 @@ It can be turned off with `BOOST_INT256_NO_OPTIMIZE_FOR_SIZE`; see xref:config.a
 A workflow builds the library with avr-gcc, runs it under simavr, and checks that the operations still fit a 16 KB part and division an 8 KB part.
 This follows https://github.com/boostorg/int128/issues/554[Boost.Int128 issue 554], which reported the same problem in Boost.Int128.
 
+=== Format width bound
+
+The width in a `std::format` or `fmt::format` replacement field must fit in an `int`.
+A width of 2147483648 or more is rejected with `std::format_error` (`fmt::format_error` for pass:[{fmt}]) when the format string is parsed.
+See xref:format.adoc#format_padding[Padding].
+
 === Platforms
 
 Tested on Ubuntu (x86_64, x86_32, s390x, aarch64, ARM32v7), macOS (x86_64 and Apple Silicon), Windows (x86_64, x86_32, ARM64), and emulated PPC64LE, with GCC 5 and later, Clang 5 and later, Visual Studio 2017 and later, Intel oneAPI DPC++ 2024.2 and later, and NVCC 12.8 and later.

@@ -13,6 +13,7 @@
 
 #ifndef BOOST_INT256_BUILD_MODULE
 
+#include <climits>
 #include <cstddef>
 #include <cstring>
 #include <cstdlib>
@@ -155,10 +156,18 @@ constexpr auto parse_impl(ParseContext& ctx)
         ++it;
     }
 
-    // Parse the width
+    // Parse the width. Any width that fits in an int is accepted; a larger one is an error.
     while (it != ctx.end() && *it >= '0' && *it <= '9')
     {
-        padding_digits = padding_digits * 10 + (*it - '0');
+        const auto digit {static_cast<int>(*it - '0')};
+        if (padding_digits > (INT_MAX - digit) / 10)
+        {
+            BOOST_INT256_THROW_EXCEPTION(fmt::format_error("Width is too large"));
+        }
+        else
+        {
+            padding_digits = padding_digits * 10 + digit;
+        }
         ++it;
     }
 
