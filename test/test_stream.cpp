@@ -781,10 +781,23 @@ void test_signed_output_and_input()
     }
 }
 
+void test_signed_lone_minus_sign()
+{
+    std::string src{"-"};
+    std::istringstream is{src};
+    boost::int256::int256 x;
+    is >> x;
+    BOOST_TEST(is.fail());
+    std::string str;
+    is >> str;
+    BOOST_TEST(str == src);
+}
+
 void test_signed_stream()
 {
     test_defect_c_regression();
     test_signed_output_and_input();
+    test_signed_lone_minus_sign();
 }
 
 } // namespace
