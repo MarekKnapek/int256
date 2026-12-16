@@ -396,8 +396,7 @@ void test_input_failure()
         BOOST_TEST_EQ(r.remaining, std::string{"abc"});
     }
     {
-        // The empty input fails through the character array extraction itself, so
-        // this one holds today.
+        // The empty input fails: there is nothing to read.
         const auto r {extract("", std::ios_base::dec)};
         BOOST_TEST(r.failed);
     }
