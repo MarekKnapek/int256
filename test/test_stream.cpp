@@ -790,7 +790,7 @@ void test_signed_lone_minus_sign()
     BOOST_TEST(is.fail());
     std::string str;
     is >> str;
-    BOOST_TEST(str == src);
+    BOOST_TEST_EQ(str, src);
 }
 
 void test_signed_stream()
