@@ -131,6 +131,7 @@ run test_byte_conversions.cpp ;
 
 run test_stream.cpp ;
 run test_stream_wide_extraction.cpp ;
+run test_stream_extraction_putback.cpp ;
 run test_to_string.cpp ;
 run test_literals.cpp ;
 run test_from_chars_bases.cpp ;
