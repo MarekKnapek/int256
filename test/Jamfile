@@ -125,6 +125,8 @@ run test_float_mixed_ops.cpp ;
 run test_stdfloat.cpp ;
 
 run test_bit.cpp ;
+run test_bit_rotate_int_min.cpp ;
+compile test_bit_rotate_int_min_cx.cpp ;
 run test_byte_conversions.cpp ;
 
 run test_stream.cpp ;
