@@ -111,7 +111,7 @@ constexpr auto parse_impl(ParseContext& ctx, format_spec& spec)
     if (it != ctx.end())
     {
         // Check if we have [fill]align (fill char followed by alignment)
-        auto next = it;
+        auto next {it};
         ++next;
         if (next != ctx.end() && (*next == '<' || *next == '>' || *next == '^'))
         {
@@ -157,7 +157,8 @@ constexpr auto parse_impl(ParseContext& ctx, format_spec& spec)
     // Handle sign or space
     if (it != ctx.end())
     {
-        switch (*it) {
+        switch (*it)
+        {
             case ' ':
                 spec.sign = sign_option::space;
                 ++it;
@@ -338,7 +339,7 @@ private:
 template <typename FormatContext>
 std::size_t dynamic_width(FormatContext& ctx, const int arg_id)
 {
-    const auto width = ctx.arg(arg_id).visit(width_visitor{});
+    const auto width {ctx.arg(arg_id).visit(width_visitor{})};
 
     if (width < 0)
     {
@@ -352,7 +353,7 @@ std::size_t dynamic_width(FormatContext& ctx, const int arg_id)
 // The last group size repeats; a size of zero or less, or CHAR_MAX, ends the grouping.
 inline void group_digits(std::string& s, const std::locale& loc)
 {
-    const auto& facet = std::use_facet<std::numpunct<char>>(loc);
+    const auto& facet {std::use_facet<std::numpunct<char>>(loc)};
     const auto grouping {facet.grouping()};
     const auto separator {facet.thousands_sep()};
 
@@ -453,10 +454,8 @@ struct formatter
         {
             char buffer[detail::mini_to_chars_buffer_size] {};
 
-            // mini_to_chars dispatches on T at compile time and already writes a leading '-' for a negative
-            // int256 (never for uint256), so the sign is peeled off the front here rather than reconstructed.
-            // This keeps this shared formatter free of any int256-only member call, which would not compile
-            // when T is uint256. The buffer ends in a terminator, which is not part of the digits.
+            // mini_to_chars writes a '-' for a negative int256 only, so peel it off here; this keeps the
+            // shared formatter free of int256-only calls. The terminator is not part of the digits.
             auto digits_first {detail::mini_to_chars(buffer, v, spec.base, spec.is_upper)};
             const bool isneg {*digits_first == '-'};
 
@@ -597,14 +596,13 @@ struct formatter
             }
         }
 
-        // Apply alignment. An explicit alignment uses fill_char; with no explicit alignment and
-        // no zero-padding, integers default to right alignment with the fill character (matching
-        // std::format) and a character to left alignment.
+        // An explicit alignment wins; otherwise integers align right (matching std::format)
+        // and a character aligns left. Zero padding was applied above.
         if (s.size() < width &&
             (spec.align != boost::int256::fmt_detail::alignment::none || !spec.zero_pad))
         {
-            auto fill_count = width - s.size();
-            auto effective_align = spec.align;
+            auto fill_count {width - s.size()};
+            auto effective_align {spec.align};
             if (effective_align == boost::int256::fmt_detail::alignment::none)
             {
                 effective_align = spec.as_char ? boost::int256::fmt_detail::alignment::left : boost::int256::fmt_detail::alignment::right;
@@ -620,8 +618,8 @@ struct formatter
                     break;
                 case boost::int256::fmt_detail::alignment::center:
                 {
-                    auto left_fill = fill_count / 2;
-                    auto right_fill = fill_count - left_fill;
+                    auto left_fill {fill_count / 2};
+                    auto right_fill {fill_count - left_fill};
                     s.insert(s.begin(), left_fill, spec.fill_char);
                     s.append(right_fill, spec.fill_char);
                     break;

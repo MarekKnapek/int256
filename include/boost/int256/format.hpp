@@ -105,7 +105,7 @@ constexpr auto parse_impl(ParseContext& ctx, format_spec& spec)
     if (it != ctx.end())
     {
         // Check if we have [fill]align (fill char followed by alignment)
-        auto next = it;
+        auto next {it};
         ++next;
         if (next != ctx.end() && (*next == '<' || *next == '>' || *next == '^'))
         {
@@ -151,7 +151,8 @@ constexpr auto parse_impl(ParseContext& ctx, format_spec& spec)
     // Handle sign or space
     if (it != ctx.end())
     {
-        switch (*it) {
+        switch (*it)
+        {
             case ' ':
                 spec.sign = sign_option::space;
                 ++it;
@@ -603,14 +604,13 @@ struct formatter<T>
             }
         }
 
-        // Apply alignment. An explicit alignment uses fill_char; with no explicit alignment and
-        // no zero-padding, integers default to right alignment with the fill character (matching
-        // std::format) and a character to left alignment.
+        // An explicit alignment wins; otherwise integers align right (matching std::format)
+        // and a character aligns left. Zero padding was applied above.
         if (s.size() < width &&
             (spec.align != boost::int256::detail::alignment::none || !spec.zero_pad))
         {
-            auto fill_count = width - s.size();
-            auto effective_align = spec.align;
+            auto fill_count {width - s.size()};
+            auto effective_align {spec.align};
             if (effective_align == boost::int256::detail::alignment::none)
             {
                 effective_align = spec.as_char ? boost::int256::detail::alignment::left : boost::int256::detail::alignment::right;
@@ -626,8 +626,8 @@ struct formatter<T>
                     break;
                 case boost::int256::detail::alignment::center:
                 {
-                    auto left_fill = fill_count / 2;
-                    auto right_fill = fill_count - left_fill;
+                    auto left_fill {fill_count / 2};
+                    auto right_fill {fill_count - left_fill};
                     s.insert(s.begin(), left_fill, spec.fill_char);
                     s.append(right_fill, spec.fill_char);
                     break;
