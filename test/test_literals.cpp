@@ -183,6 +183,16 @@ void test_noexcept_contract()
     #endif
 }
 
+void test_runtime_out_of_range()
+{
+    boost::int256::int256 x = "115792089237316195423570985008687907853269984665640564039457584007913129639936"_u256;
+}
+
+void test_runtime_invalid_argument()
+{
+    boost::int256::int256 x = "123zzz"_u256;
+}
+
 void test_runtime()
 {
     // The same literals used as ordinary values.
@@ -223,6 +233,8 @@ void test_runtime()
     // has to be built from a value that IS in range before shifting.
     BOOST_TEST((one_i << 255U) == min_i);
     BOOST_TEST(((one_i << 255U) >> 255) == int256{-1});
+    BOOST_CHECK_THROW(test_runtime_out_of_range(), std::out_of_range);
+    BOOST_CHECK_THROW(test_runtime_invalid_argument(), std::invalid_argument);
 }
 
 // The literal is a constant expression, so it can size an array.
