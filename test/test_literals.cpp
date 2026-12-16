@@ -185,12 +185,12 @@ void test_noexcept_contract()
 
 void test_runtime_out_of_range()
 {
-    boost::int256::int256 x = "115792089237316195423570985008687907853269984665640564039457584007913129639936"_u256;
+    auto x = "115792089237316195423570985008687907853269984665640564039457584007913129639936"_u256;
 }
 
 void test_runtime_invalid_argument()
 {
-    boost::int256::int256 x = "123zzz"_u256;
+    auto x = "123zzz"_u256;
 }
 
 void test_runtime()
