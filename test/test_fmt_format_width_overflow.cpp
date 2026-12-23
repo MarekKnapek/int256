@@ -15,7 +15,8 @@
 #include <boost/int256/fmt_format.hpp>
 #include <boost/core/lightweight_test.hpp>
 
-#ifdef BOOST_INT256_HAS_FMT_FORMAT
+// The rejected specifications are reported by exceptions
+#if defined(BOOST_INT256_HAS_FMT_FORMAT) && !defined(BOOST_INT256_DISABLE_EXCEPTIONS)
 
 // True when fmt::vformat throws fmt::format_error and nothing else
 template <typename T>

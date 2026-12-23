@@ -11,7 +11,8 @@
 #include <boost/int256/format.hpp>
 #include <boost/core/lightweight_test.hpp>
 
-#ifdef BOOST_INT256_HAS_FORMAT
+// The rejected specifications are reported by exceptions
+#if defined(BOOST_INT256_HAS_FORMAT) && !defined(BOOST_INT256_DISABLE_EXCEPTIONS)
 
 #include <climits>
 #include <cstddef>
