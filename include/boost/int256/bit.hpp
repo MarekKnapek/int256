@@ -91,16 +91,16 @@ BOOST_INT256_EXPORT BOOST_INT256_HOST_DEVICE constexpr int countr_one(const uint
 
 BOOST_INT256_EXPORT BOOST_INT256_HOST_DEVICE constexpr uint256 rotl(const uint256& x, const int s) noexcept
 {
-    // __builtin_stdc_rotate_left not available
+    // __builtin_stdc_rotate_left not available; negate in unsigned so s == INT_MIN is defined
     constexpr auto mask {255U};
-    return x << (static_cast<unsigned>(s) & mask) | x >> (static_cast<unsigned>(-s) & mask);
+    return x << (static_cast<unsigned>(s) & mask) | x >> ((0U - static_cast<unsigned>(s)) & mask);
 }
 
 BOOST_INT256_EXPORT BOOST_INT256_HOST_DEVICE constexpr uint256 rotr(const uint256& x, const int s) noexcept
 {
-    // __builtin_stdc_rotate_right not available
+    // __builtin_stdc_rotate_right not available; negate in unsigned so s == INT_MIN is defined
     constexpr auto mask {255U};
-    return x >> (static_cast<unsigned>(s) & mask) | x << (static_cast<unsigned>(-s) & mask);
+    return x >> (static_cast<unsigned>(s) & mask) | x << ((0U - static_cast<unsigned>(s)) & mask);
 }
 
 namespace impl {

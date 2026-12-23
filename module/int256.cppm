@@ -35,6 +35,12 @@ module;
 #include <climits>
 #include <cstdint>
 
+// libstdc++ only: abi::__forced_unwind, which operator>> must rethrow. import std does not
+// provide it, so it is included here whichever way the standard library is imported.
+#if defined(__GLIBCXX__)
+#include <cxxabi.h>
+#endif
+
 // When the standard library module is available these are provided by import std,
 // otherwise they are supplied here in the global module fragment. This is exactly
 // the set of standard headers that include/ includes inside a
@@ -56,6 +62,7 @@ module;
 #include <iomanip>
 #include <iostream>
 #include <limits>
+#include <locale>
 #include <stdexcept>
 #include <string>
 #include <tuple>
