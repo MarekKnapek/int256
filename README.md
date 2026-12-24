@@ -1,6 +1,8 @@
 # Boost.Int256
 Portable implementation of unsigned and signed 256-bit integers
 
+Code coverage badge: ![cc](https://codecov.io/gh/MarekKnapek/int256/branch/develop/graph/badge.svg)
+
 |                  | Master                                                                                                                                                            |   Develop   |
 |------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------|
 | Drone            | [![Build Status](https://drone.cpp.al/api/badges/cppalliance/int256/status.svg?ref=refs/heads/master)](https://drone.cpp.al/cppalliance/int256)                 | [![Build Status](https://drone.cpp.al/api/badges/cppalliance/int256/status.svg?ref=refs/heads/develop)](https://drone.cpp.al/cppalliance/int256) |
