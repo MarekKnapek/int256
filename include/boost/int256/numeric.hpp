@@ -240,15 +240,6 @@ namespace detail {
 // Binary GCD on a single word, used once both operands are narrow enough
 BOOST_INT256_TEST_EXPORT BOOST_INT256_HOST_DEVICE constexpr std::uint64_t gcd64(std::uint64_t x, std::uint64_t y) noexcept
 {
-    if (x == 0)
-    {
-        return y;
-    }
-    if (y == 0)
-    {
-        return x;
-    }
-
     const auto s {countr_zero(x | y)};
     x >>= countr_zero(x);
 
