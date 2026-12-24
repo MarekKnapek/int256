@@ -274,15 +274,6 @@ BOOST_INT256_TEST_EXPORT BOOST_INT256_HOST_DEVICE constexpr std::uint64_t gcd64(
 // operands fit in a single word.
 BOOST_INT256_EXPORT BOOST_INT256_HOST_DEVICE constexpr uint256 gcd(uint256 a, uint256 b) noexcept
 {
-    if (a == 0U)
-    {
-        return b;
-    }
-    if (b == 0U)
-    {
-        return a;
-    }
-
     const auto a_zero {countr_zero(a)};
     const auto b_zero {countr_zero(b)};
     const auto shift {b_zero < a_zero ? b_zero : a_zero};
